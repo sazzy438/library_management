@@ -115,6 +115,16 @@ CREATE TABLE Reservation_Log (
     Reservation_Status ENUM('Active', 'Expired', 'Fulfilled'),
     Deleted_At DATETIME DEFAULT CURRENT_TIMESTAMP
 );
+-- ==========================================
+-- 10. USERS TABLE (for Task 6 login/registration)
+-- ==========================================
+CREATE TABLE Users (
+    User_ID INT AUTO_INCREMENT PRIMARY KEY,
+    Username VARCHAR(50) NOT NULL UNIQUE,
+    Email VARCHAR(100) NOT NULL UNIQUE,
+    Password VARCHAR(255) NOT NULL,
+    Created_At DATETIME DEFAULT CURRENT_TIMESTAMP
+);
 
 -- ==========================================
 -- SAMPLE DATA INSERTION
@@ -134,14 +144,3 @@ INSERT INTO Borrowing (Member_ID, Book_ID, Issue_Date, Due_Date, Return_Date, Fi
 INSERT INTO Reservation (Member_ID, Book_ID, Reservation_Date, Expiry_Date, Reservation_Status) VALUES (1, 2, '2026-11-01', '2026-11-08', 'Active'), (3, 1, '2026-10-05', '2026-10-12', 'Fulfilled');
 
 INSERT INTO Fine (Borrowing_ID, Overdue_Days, Daily_Fine_Rate, Fine_Amount, Payment_Date, Payment_Status) VALUES (3, 5, 10.00, 50.00, '2026-09-20', 'Paid');
-
--- ==========================================
--- 10. USERS TABLE (for Task 6 login/registration)
--- ==========================================
-CREATE TABLE Users (
-    User_ID INT AUTO_INCREMENT PRIMARY KEY,
-    Username VARCHAR(50) NOT NULL UNIQUE,
-    Email VARCHAR(100) NOT NULL UNIQUE,
-    Password VARCHAR(255) NOT NULL,
-    Created_At DATETIME DEFAULT CURRENT_TIMESTAMP
-);
