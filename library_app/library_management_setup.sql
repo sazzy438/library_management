@@ -126,6 +126,7 @@ CREATE TABLE Users (
     Created_At DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
+
 -- ==========================================
 -- SAMPLE DATA INSERTION
 -- ==========================================
